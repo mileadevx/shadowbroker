@@ -32,7 +32,7 @@ concurrency:
 jobs:
   frontend:
     name: Frontend Tests & Build
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     defaults:
       run:
         working-directory: frontend
@@ -64,7 +64,7 @@ jobs:
 
   backend:
     name: Backend Lint & Test
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Run secret scan
