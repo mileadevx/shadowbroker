@@ -74,7 +74,7 @@ jobs:
   merge-frontend:
     if: github.event_name != 'pull_request'
     needs: build-frontend
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read
       packages: write
@@ -166,7 +166,7 @@ jobs:
   merge-backend:
     if: github.event_name != 'pull_request'
     needs: build-backend
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read
       packages: write
